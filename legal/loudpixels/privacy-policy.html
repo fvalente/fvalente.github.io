@@ -182,7 +182,7 @@
     <div class="lang-section" data-section="en">
       <div class="badge">ZERO CLOUD · ZERO AUDIO RECORDING · 100% LOCAL</div>
       <h1>LOUDPIXELS PRIVACY POLICY</h1>
-      <div class="meta">Last updated: November 2026 · Publisher: PonderByte (Frédéric Valente)</div>
+      <div class="meta">Last updated: December 2026 · Publisher: PonderByte (Frédéric Valente)</div>
 
       <div class="summary-box">
         <strong>Summary:</strong> LoudPixels does <strong>not</strong> collect, store, transmit, or share any personal data over the internet. Everything happens locally on your computer and your local home network.
@@ -193,8 +193,8 @@
         <p>LoudPixels reads the active microphone's audio stream in real time solely to compute an instantaneous loudness level (in dBFS).</p>
         <ul>
           <li><strong>No audio is ever recorded, saved to disk, or transmitted anywhere</strong> (neither to the internet nor to the local smartphone remote).</li>
-          <li>Each ~10 ms audio buffer is reduced to a single number (RMS loudness) in memory and immediately discarded.</li>
-          <li>LoudPixels also notices when the microphone has been muted or switched off. To tell a game from a video call, it checks whether a full-screen program is in the foreground and whether another program is using the microphone. These checks are used in the moment and are <strong>not</strong> written down.</li>
+          <li>The sound is taken in slices of about 75 ms; each slice is reduced to a single number (RMS loudness) in memory and immediately discarded. Every active microphone is measured this way.</li>
+          <li>LoudPixels also notices when the microphone has been muted or switched off. To tell a game from a video call, it checks whether a full-screen program is in the foreground and whether another program is using the microphone. Only the result is written down (whether a game was being played: a yes or no, and the seconds of play per minute in the statistics below), <strong>never</strong> which program or window.</li>
         </ul>
       </div>
 
@@ -203,18 +203,20 @@
         <p>LoudPixels stores the following files locally on your PC inside <code>C:\ProgramData\LoudPixels\</code>:</p>
         <ul>
           <li><code>config.json</code> — Your settings and a salted cryptographic hash (PBKDF2-HMAC-SHA256) of the parent password. The plain-text password is never stored.</li>
-          <li><code>stats\YYYY-MM-DD.jsonl</code> — One line of numbers per minute: the peak level in dB, how many loud moments, how many seconds were over the limit, and how many seconds the microphone was switched off. The Parent Panel reads the last 7 days to draw its chart. No audio.</li>
+          <li><code>stats\YYYY-MM-DD.jsonl</code> — One line of numbers per minute: the peak level in dB, how many loud moments, how many seconds were over the limit, how many seconds a game was being played, how many seconds the microphone was switched off (in all, and during a game), how many seconds part of the screen was covered because of it, and a short label for why (such as <code>muted</code>). The Parent Panel reads the last 7 days to draw its chart. No audio.</li>
           <li><code>integrity.jsonl</code> — When the microphone is switched off and back on: the time, how long it lasted, and a short label such as <code>muted</code> or <code>device_disabled</code>. Never a program name, a window title, a device name, or any audio.</li>
+          <li><code>stats
+otify.state</code> — The time of the last weekly summary notification, so it is not shown twice.</li>
         </ul>
-        <p>These files stay on the PC until they are deleted. The installer version offers to delete all of them when it is uninstalled. The Microsoft Store version leaves the folder in place when the app is removed; it can be deleted by hand.</p>
+        <p>Each day's <code>stats</code> file is deleted automatically once it is more than 7 days old. All that is kept beyond that is <code>stats\streak.json</code>: a single date and a count of quiet days in a row. The other files stay on the PC until they are deleted. The installer version offers to delete all of them when it is uninstalled. The Microsoft Store version leaves the folder in place when the app is removed; it can be deleted by hand.</p>
       </div>
 
       <div class="card">
         <h2>3. Local Wi-Fi Smartphone Remote &amp; Zero Internet Traffic</h2>
         <ul>
           <li><strong>Zero Internet / Cloud Connections:</strong> LoudPixels makes <strong>no</strong> outbound connections to the internet, cloud servers, analytics services, or third parties. There are no accounts, no telemetry, no crash reporters, and no automatic update checks.</li>
-          <li><strong>Local Home Wi-Fi Remote Control (TCP Port 8765):</strong> LoudPixels runs a lightweight HTTP server on local TCP port <code>8765</code> (it answers only devices that have a private, local-network address, and refuses any other) so a parent on the same home Wi-Fi network can open <code>http://&lt;PC-LAN-IP&gt;:8765</code> on their smartphone to view the current dB level and adjust sensitivity.</li>
-          <li><strong>Password Authentication:</strong> All smartphone remote actions and status queries require authenticating with the parent password (verified locally against the PBKDF2-HMAC-SHA256 hash using a temporary random session token in memory, protected by per-IP rate limiting). Only the numeric dB level and sensitivity state are exchanged over your home LAN—never audio.</li>
+          <li><strong>Local Home Wi-Fi Remote Control (TCP Port 8765), off by default:</strong> once a parent switches it on in the Parent Panel, LoudPixels runs a lightweight HTTP server on local TCP port <code>8765</code> (it answers only devices that have a private, local-network address, and refuses any other) so a parent on the same home Wi-Fi network can open <code>http://&lt;PC-LAN-IP&gt;:8765</code> on their smartphone to view the current dB level and adjust sensitivity, pause the app, turn on strict mode or send a short visual warning. Each of these actions is announced on the PC by a banner for a few seconds.</li>
+          <li><strong>Password Authentication:</strong> All smartphone remote actions and status queries require authenticating with the parent password (verified locally against the PBKDF2-HMAC-SHA256 hash using a temporary random session token in memory, protected by per-IP rate limiting). What travels over your home network is the numeric dB level and the app's state, the parent's commands, and the parent password when signing in—never audio. The connection is plain HTTP, not encrypted: use it on a home Wi-Fi you trust. The phone's browser keeps the session token for up to 24 hours.</li>
         </ul>
       </div>
 
@@ -233,7 +235,7 @@
     <div class="lang-section" data-section="fr">
       <div class="badge">ZÉRO CLOUD · ZÉRO ENREGISTREMENT AUDIO · 100% LOCAL</div>
       <h1>POLITIQUE DE CONFIDENTIALITÉ — LOUDPIXELS</h1>
-      <div class="meta">Dernière mise à jour : Novembre 2026 · Éditeur : PonderByte (Frédéric Valente)</div>
+      <div class="meta">Dernière mise à jour : Décembre 2026 · Éditeur : PonderByte (Frédéric Valente)</div>
 
       <div class="summary-box">
         <strong>En bref :</strong> LoudPixels ne collecte, ne stocke, ne transmet et ne partage <strong>aucune</strong> donnée personnelle sur Internet. Tout se passe localement sur votre ordinateur et votre réseau local domestique.
@@ -244,8 +246,8 @@
         <p>LoudPixels lit le flux du microphone en temps réel uniquement pour calculer un niveau sonore instantané (en dBFS).</p>
         <ul>
           <li><strong>Aucun son n'est jamais enregistré, sauvegardé sur disque ou transmis où que ce soit</strong> (ni sur Internet, ni vers la télécommande smartphone).</li>
-          <li>Chaque bloc audio (~10 ms) est réduit en mémoire à un seul chiffre (volume RMS) puis immédiatement effacé.</li>
-          <li>LoudPixels remarque aussi quand le micro a été coupé ou désactivé. Pour distinguer un jeu d'un appel visio, il regarde si un programme est en plein écran au premier plan et si un autre programme utilise le micro. Ces observations servent sur le moment et ne sont <strong>pas</strong> enregistrées.</li>
+          <li>Le son est pris par tranches d'environ 75 ms ; chaque tranche est réduite en mémoire à un seul chiffre (volume RMS) puis immédiatement effacée. Chaque micro actif est mesuré ainsi.</li>
+          <li>LoudPixels remarque aussi quand le micro a été coupé ou désactivé. Pour distinguer un jeu d'un appel visio, il regarde si un programme est en plein écran au premier plan et si un autre programme utilise le micro. Seul le résultat est enregistré (si un jeu était en cours : oui ou non, et les secondes de jeu par minute dans les statistiques ci-dessous), <strong>jamais</strong> le nom du programme ou de la fenêtre.</li>
         </ul>
       </div>
 
@@ -254,18 +256,20 @@
         <p>LoudPixels enregistre uniquement les fichiers suivants sur votre PC dans <code>C:\ProgramData\LoudPixels\</code> :</p>
         <ul>
           <li><code>config.json</code> — Vos réglages et une empreinte cryptographique salée (PBKDF2-HMAC-SHA256) du mot de passe parent. Le mot de passe en clair n'est jamais stocké.</li>
-          <li><code>stats\YYYY-MM-DD.jsonl</code> — Une ligne de chiffres par minute : le niveau maximal en dB, le nombre de moments trop forts, le nombre de secondes au-dessus de la limite et le nombre de secondes où le micro était coupé. Le Panneau parent lit les 7 derniers jours pour tracer son graphique. Aucun audio.</li>
+          <li><code>stats\YYYY-MM-DD.jsonl</code> — Une ligne de chiffres par minute : le niveau maximal en dB, le nombre de moments trop forts, le nombre de secondes au-dessus de la limite, le nombre de secondes de jeu, le nombre de secondes où le micro était coupé (en tout, et pendant un jeu), le nombre de secondes où une partie de l'écran a été couverte pour cette raison, et une étiquette courte pour la raison (comme <code>muted</code>). Le Panneau parent lit les 7 derniers jours pour tracer son graphique. Aucun audio.</li>
           <li><code>integrity.jsonl</code> — Quand le micro est coupé puis rétabli : l'heure, la durée, et une étiquette courte comme <code>muted</code> ou <code>device_disabled</code>. Jamais un nom de programme, un titre de fenêtre, un nom de périphérique, ni aucun audio.</li>
+          <li><code>stats
+otify.state</code> — L'heure de la dernière notification de bilan hebdomadaire, pour ne pas l'afficher deux fois.</li>
         </ul>
-        <p>Ces fichiers restent sur le PC jusqu'à leur suppression. La version avec installeur propose de tous les supprimer à la désinstallation. La version Microsoft Store laisse le dossier en place quand l'application est retirée ; il peut être supprimé à la main.</p>
+        <p>Le fichier <code>stats</code> de chaque journée est supprimé automatiquement au bout de 7 jours. Seul est conservé au-delà <code>stats\streak.json</code> : une date et un compteur de jours calmes d'affilée. Les autres fichiers restent sur le PC jusqu'à leur suppression. La version avec installeur propose de tous les supprimer à la désinstallation. La version Microsoft Store laisse le dossier en place quand l'application est retirée ; il peut être supprimé à la main.</p>
       </div>
 
       <div class="card">
         <h2>3. Télécommande Wi-Fi locale &amp; Zéro connexion Internet</h2>
         <ul>
           <li><strong>Aucune connexion Internet / Cloud :</strong> LoudPixels n'effectue <strong>aucune</strong> connexion vers Internet, des serveurs cloud ou des services d'analyse. Il n'y a ni compte utilisateur, ni télémétrie, ni publicité.</li>
-          <li><strong>Télécommande locale sur le Wi-Fi familial (Port TCP 8765) :</strong> LoudPixels inclut un serveur HTTP local sur le port TCP <code>8765</code> (il ne répond qu'aux appareils ayant une adresse de réseau local privé, et refuse tous les autres) permettant au parent, connecté au même réseau Wi-Fi domestique, d'ouvrir <code>http://&lt;IP-LOCALE-PC&gt;:8765</code> sur son smartphone pour consulter le niveau en dB et régler la sensibilité.</li>
-          <li><strong>Authentification par mot de passe :</strong> L'accès à la télécommande smartphone nécessite le mot de passe parent (vérifié localement via PBKDF2-HMAC-SHA256 avec limitation des tentatives par adresse IP). Seuls le niveau numérique en dB et l'état de sensibilité transitent sur votre réseau local — jamais de flux audio.</li>
+          <li><strong>Télécommande locale sur le Wi-Fi familial (Port TCP 8765), désactivée par défaut :</strong> une fois qu'un parent l'active dans le Panneau parent, LoudPixels inclut un serveur HTTP local sur le port TCP <code>8765</code> (il ne répond qu'aux appareils ayant une adresse de réseau local privé, et refuse tous les autres) permettant au parent, connecté au même réseau Wi-Fi domestique, d'ouvrir <code>http://&lt;IP-LOCALE-PC&gt;:8765</code> sur son smartphone pour consulter le niveau en dB, régler la sensibilité, mettre l'application en pause, activer le mode strict ou envoyer un court avertissement visuel. Chacune de ces actions est annoncée sur le PC par un bandeau pendant quelques secondes.</li>
+          <li><strong>Authentification par mot de passe :</strong> L'accès à la télécommande smartphone nécessite le mot de passe parent (vérifié localement via PBKDF2-HMAC-SHA256 avec limitation des tentatives par adresse IP). Transitent sur votre réseau local : le niveau numérique en dB et l'état de l'application, les commandes du parent, et le mot de passe parent à la connexion — jamais de flux audio. La connexion est en HTTP simple, non chiffrée : à utiliser sur un Wi-Fi de la maison de confiance. Le navigateur du téléphone garde le jeton de session jusqu'à 24 heures.</li>
         </ul>
       </div>
 
