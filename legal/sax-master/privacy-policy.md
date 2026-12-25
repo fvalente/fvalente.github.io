@@ -12,7 +12,7 @@ Sax Master is a practice companion for saxophone players (Alto, Tenor, Soprano, 
 - Your playing is analysed on your device. Audio is never uploaded.
 - There is no account, no advertising, and no tracking.
 - Your practice history and recordings stay on your device.
-- The iPhone and iPad version contains no analytics or crash-reporting SDK. The Android version uses Google Firebase Analytics and Crashlytics (anonymous usage and crash data, including an approximate location, see below).
+- The iPhone and iPad version contains no analytics or crash-reporting SDK. The Android version uses Google Firebase Analytics and Crashlytics (anonymous usage and crash data, including an approximate location and in-app purchases, see below).
 - Purchases are handled by Apple or Google; we never see your payment details.
 
 ## Microphone
@@ -32,7 +32,7 @@ Your exercise scores, note accuracy, practice time, streaks, badges, Learning Jo
 ## Usage and crash data
 
 - **iPhone and iPad:** the app contains no analytics, crash-reporting, or advertising SDK and makes no network requests of its own. If you have opted in via your device settings to share analytics with app developers, Apple may provide us with anonymous, aggregated crash reports and usage statistics governed by Apple's privacy policy.
-- **Android:** the app uses Google Firebase Analytics and Crashlytics to understand which features are used and to receive automatic crash reports. This data is anonymous and aggregated — it does not include your name, email address, contacts, photos, or recordings. Firebase also estimates your approximate location (such as your country or city) from your internet connection's IP address. The app does not ask for location permission and never uses GPS. Google's handling of this data is governed by Google's privacy policy.
+- **Android:** the app uses Google Firebase Analytics and Crashlytics to understand which features are used and to receive automatic crash reports. This data is anonymous and aggregated — it does not include your name, email address, contacts, photos, or recordings. Firebase also estimates your approximate location (such as your country or city) from your internet connection's IP address. The app does not ask for location permission and never uses GPS. Firebase also records in-app purchases (which product was bought and its price), never your card or payment details. Google's handling of this data is governed by Google's privacy policy.
 
 ## Purchases
 
